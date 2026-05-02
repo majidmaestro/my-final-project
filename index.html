@@ -13,14 +13,14 @@
         <h1>Fc Maestro</h1>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="booking.html">Tickets & Booking</a></li>
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="booking.html" class="nav-link">Tickets & Booking</a></li>
                 <li><a href="join.html">Join Us</a></li>
             </ul>
         </nav>
      </header>
      <main>
-        <section>
+        <section id="hero-banner">
             <h1>Legacy.Passion.Glory</h1>
             <p>Experience the thrill of football with FC Maestro,where Legends are made and champions are born.
             </p>
@@ -40,12 +40,12 @@
             <div>
                 <h3>Our Journey</h3>
                  <p>Founded in 1900, FC MAESTRO has a rich history of triumphs and unforgettable moments. From our humble beginnings to becoming a powerhouse in football, our journey is one of passion, dedication, and relentless pursuit of excellence.</p>
-      <div class="history-images">
+      <div>
         <img src="history1.jpg" alt="Historic Match 1">
         <img src="history2.jpg" alt="Historic Match 2">
         <img src="history3.jpg" alt="Historic Match 3">
             </div>
-             <div class="testimonial">
+             <div>
         <h3>Fan Testimonials</h3>
         <p>"FC MAESTRO is more than a club; it's a family. The passion and dedication of the fans are unmatched!" - John D.</p>
         <p>"Watching FC MAESTRO play is an experience like no other. The energy in the stadium is electric!" - Sarah K.</p>
@@ -53,16 +53,16 @@
      </section>
      <section>
         <h2>Latest News</h2>
-      <article class="news-item">
+      <article>
         <h3>FC MAESTRO Signs New Star Player</h3>
         <p>In a stunning move, FC MAESTRO has signed a new star player, promising to bring even more excitement to the pitch. Fans are eagerly awaiting the debut of this new talent.</p>
       </article>
-      <article class="news-item">
+      <article>
         <h3>Upcoming Match: FC MAESTRO vs. Rivals</h3>
         <p>The highly anticipated match between FC MAESTRO and their arch-rivals is just around the corner. Both teams are in top form, making this a must-watch event for football fans worldwide.</p>
       </article>
     </section>
-     <section id="events" class="container">
+     <section>
       <h2>Upcoming Events</h2>
       <ul>
         <li><strong>Fan Meet & Greet:</strong> Join us for an exclusive meet and greet with the players on July 15th at the club stadium.</li>
@@ -70,7 +70,7 @@
         <li><strong>Charity Match:</strong> Support a good cause by attending our annual charity match on September 10th, featuring current players and club legends.</li>
       </ul>
      </section>
-     <section>
+     <section id="gallery">
         <h2>Gallery</h2>
       <div class="gallery-grid">
         <img src="gallery1.jpg" alt="Gallery Image 1">
@@ -81,46 +81,93 @@
         <img src="gallery6.jpg" alt="Gallery Image 6">
       </div>
      </section>
-     <section id="players-stats">
-    <h2 class="section-title">Men's Top Scorers</h2>
+     <section>
+    <h2>Top Scorers</h2>
     
-    <div class="player-grid">
+    <div class="top-scorers container">
         <div class="player-card">
-            <div class="player-number">22</div>
-            <img src="player1.jpg" alt="Player Name" class="player-img">
-            <h3>Hugo Ekitike</h3>
-            <p class="position">FORWARD</p>
-            <div class="stats">
-                <div class="stat-line"><span>Goals</span> <strong>17</strong></div>
-                <div class="stat-line"><span>Appearances</span> <strong>45</strong></div>
-                <div class="stat-line"><span>Assists</span> <strong>6</strong></div>
+            <div class="player-card-header">
+            <div class="kit-number">22</div>
+            <img src="player1.jpg" alt="Hugo Ekiteke" class="player-profile-img">
             </div>
+            <h3 class="player-name">Hugo Ekekeke</h3>
+            <p class="player-position">FORWARD</p>
+            <div class="player-stats-list">
+                <div class="stat-line">
+                    <span class="label">Goals</span>
+                    <span class="value"> <strong>17</strong>
+                    </div>
+                <div class="stat-line">
+                    <span class="label">Appearances</span>
+                    <span class="value"> <strong>45</strong>
+                    </div>
+                <div class="stat-line">
+                    <span class="label">Assists</span>
+                    <span class="value"> <strong>6</strong>
+                    </div>
         </div>
-
-        <div class="player-card">
-            <div class="player-number">11</div>
-            <img src="player2.jpg" alt="Player Name" class="player-img">
-            <h3>Mohamed Salah</h3>
-            <p class="position">FORWARD</p>
-            <div class="stats">
-                <div class="stat-line"><span>Goals</span> <strong>12</strong></div>
-                <div class="stat-line"><span>Appearances</span> <strong>39</strong></div>
-                <div class="stat-line"><span>Assists</span> <strong>9</strong></div>
-            </div>
-        </div>
-
-        <div class="player-card">
-            <div class="player-number">8</div>
-            <img src="player3.jpg" alt="Player Name" class="player-img">
-            <h3>Dominik Szoboszlai</h3>
-            <p class="position">MIDFIELDER</p>
-            <div class="stats">
-                <div class="stat-line"><span>Goals</span> <strong>5</strong></div>
-                <div class="stat-line"><span>Appearances</span> <strong>30</strong></div>
-                <div class="stat-line"><span>Assists</span> <strong>11</strong></div>
-            </div>
+        <div class="profile-link">
+            <a href="#">View profile></a>
         </div>
     </div>
+</div>
+<div class="top-scorers container">
+        <div class="player-card">
+            <div class="player-card-header">
+            <div class="kit-number">11</div>
+            <img src="player1.jpg" alt="Mohamed Bajabir" class="player-profile-img">
+            </div>
+            <h3 class="player-name">Mohamed Mzee</h3>
+            <p class="player-position">FORWARD</p>
+            <div class="player-stats-list">
+                <div class="stat-line">
+                    <span class="label">Goals</span>
+                    <span class="value"> <strong>29</strong>
+                    </div>
+                <div class="stat-line">
+                    <span class="label">Appearances</span>
+                    <span class="value"> <strong>34</strong>
+                    </div>
+                <div class="stat-line">
+                    <span class="label">Assists</span>
+                    <span class="value"> <strong>13</strong>
+                    </div>
+        </div>
+        <div class="profile-link">
+            <a href="#">View profile></a>
+        </div>
+    </div>
+</div>
+<div class="top-scorers container">
+        <div class="player-card">
+            <div class="player-card-header">
+            <div class="kit-number">8</div>
+            <img src="player1.jpg" alt="Dominik Frikika" class="player-profile-img">
+            </div>
+            <h3 class="player-name">Dominik Frikika </h3>
+            <p class="player-position">Midfielder</p>
+            <div class="player-stats-list">
+                <div class="stat-line">
+                    <span class="label">Goals</span>
+                    <span class="value"> <strong>8</strong>
+                    </div>
+                <div class="stat-line">
+                    <span class="label">Appearances</span>
+                    <span class="value"> <strong>45</strong>
+                    </div>
+                <div class="stat-line">
+                    <span class="label">Assists</span>
+                    <span class="value"> <strong>18</strong>
+                    </div>
+        </div>
+        <div class="profile-link">
+            <a href="#">View profile></a>
+        </div>
+    </div>
+</div>
+
+        
+
 </section>
 
      </main>
