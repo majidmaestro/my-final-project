@@ -605,3 +605,24 @@ button:hover {
     padding: 20px;
   }
 }
+@media (max-width: 768px) {
+  nav ul { flex-direction: column; }
+  section { margin: 20px; padding: 20px; }
+}
+
+section {
+  background: linear-gradient(135deg, #ffffff, #f9f9f9);
+  border: 1px solid #eee;
+}
+input:focus, textarea:focus {
+  border-color: #c8102e;
+  box-shadow: 0 0 8px rgba(200,16,46,0.4);
+}
+button {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+  background: #ffcc00;
+  color: #000;
+  transform: translateY(-2px);
+}
