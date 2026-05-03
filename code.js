@@ -1,28 +1,68 @@
 /* ============================
-   Navigation (index.html)
+   Global Navigation Features
 ============================ */
-// Smooth scroll when clicking nav links
-const navLinks = document.querySelectorAll("nav a");
-navLinks.forEach((link) => {
+// Smooth scroll for nav links
+document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
   link.addEventListener("click", function (e) {
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute("href"));
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
+    document
+      .querySelector(this.getAttribute("href"))
+      .scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// Scroll-spy highlight
+window.addEventListener("scroll", () => {
+  let sections = document.querySelectorAll("section");
+  let scrollPos = window.scrollY + 100;
+  sections.forEach((sec) => {
+    if (
+      scrollPos >= sec.offsetTop &&
+      scrollPos < sec.offsetTop + sec.offsetHeight
+    ) {
+      document
+        .querySelectorAll("nav a")
+        .forEach((a) => a.classList.remove("active"));
+      let id = sec.getAttribute("id");
+      let activeLink = document.querySelector(`nav a[href="#${id}"]`);
+      if (activeLink) activeLink.classList.add("active");
     }
   });
 });
 
 /* ============================
-   Join Page (join.html)
+   index.html Features
 ============================ */
-// Fans Club form
+// Dark mode toggle (bonus feature)
+const toggleBtn = document.getElementById("darkModeToggle");
+if (toggleBtn) {
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+  });
+}
+
+// Gallery hover effect (already styled in CSS, but add JS if needed)
+const galleryImages = document.querySelectorAll("#gallery img");
+galleryImages.forEach((img) => {
+  img.addEventListener("mouseover", () => (img.style.opacity = "0.8"));
+  img.addEventListener("mouseout", () => (img.style.opacity = "1"));
+});
+
+/* ============================
+   join.html Features
+============================ */
+// Join Fans Club form
 const joinForm = document.getElementById("joinForm");
 if (joinForm) {
   joinForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    alert("🎉 Thank you for joining the Fans Club!");
-    this.reset(); // clears the form
+    // Show success message inside page
+    let msgBox = document.createElement("div");
+    msgBox.className = "success-message";
+    msgBox.textContent = "🎉 Thank you for joining the Fans Club!";
+    this.appendChild(msgBox);
+    setTimeout(() => msgBox.remove(), 4000);
+    this.reset();
   });
 }
 
@@ -31,26 +71,30 @@ const feedbackForm = document.getElementById("feedbackForm");
 if (feedbackForm) {
   feedbackForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    alert("✅ Thank you for your feedback!");
+    let msgBox = document.createElement("div");
+    msgBox.className = "success-message";
+    msgBox.textContent =
+      "✅ Thank you for your feedback! We’ll review your issue.";
+    this.appendChild(msgBox);
+    setTimeout(() => msgBox.remove(), 4000);
     this.reset();
   });
 }
 
 /* ============================
-   Shop / Contact Page
+   contact.html / shop.html Features
 ============================ */
-// Simple "Add to Cart" counter
+// Simple cart functionality
 const cartButtons = document.querySelectorAll(".add-to-cart");
 const cartCount = document.getElementById("cart-count");
-let count = 0;
 
-cartButtons.forEach((button) => {
-  button.addEventListener("click", () => {
+let count = 0;
+cartButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
     count++;
-    if (cartCount) {
-      cartCount.textContent = count;
-    }
-    alert("🛒 Item added to cart!");
+    if (cartCount) cartCount.textContent = count;
+    btn.textContent = "Added!";
+    setTimeout(() => (btn.textContent = "Add to Cart"), 1500);
   });
 });
 
@@ -59,12 +103,12 @@ const contactForm = document.getElementById("contactForm");
 if (contactForm) {
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    const emailInput = document.getElementById("contactEmail");
-    if (emailInput && !emailInput.value.includes("@")) {
+    const email = document.getElementById("contactEmail").value;
+    if (!email.includes("@")) {
       alert("❌ Please enter a valid email address.");
       return;
     }
-    alert("📩 Thank you for contacting us!");
+    alert("📩 Thank you for contacting us! We’ll reply soon.");
     this.reset();
   });
 }
