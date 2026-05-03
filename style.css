@@ -1,240 +1,607 @@
-/* --- 1. GLOBAL STYLES & VARIABLES ---
-:root {
-    --primary-red: #C8102E;   /* Official Liverpool Red */
-    /* --dark-bg: #111111; */
-    /* --light-gray: #f4f4f4; */
-    /* --border-color: #e0e0e0; */
-    /* --text-main: #333333; */
-    /* --text-muted: #666666; */
-/* } */
+ /* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@300;600&display=swap');
 
-/* * { */
-    /* margin: 0; */
-    /* padding: 0; */
-    /* box-sizing: border-box; */
-/* } */
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-/* body { */
-    /* font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; */
-    /* background-color: var(--light-gray); */
-    /* color: var(--text-main); */
-    /* line-height: 1.6; */
-/* } */
-
-/* --- 2. HEADER & NAVIGATION --- */
-/* header { */
-    /* background-color: #000; */
-    /* color: #fff; */
-    /* padding: 15px 5%; */
-    /* display: flex; */
-    /* justify-content: space-between; */
-    /* align-items: center; */
-    /* border-bottom: 4px solid var(--primary-red); */
-    /* position: sticky; */
-    /* top: 0; */
-    /* z-index: 1000; */
-/* } */
-/* header h1{ */
-    /* font: size 1.5rem; */
-    /* text-transform: uppercase; */
-/* } */
-
-/* .logoimg { */
-    /* height: 50px; */
-/* } */
-
-/* nav ul { */
-    /* display: flex; */
-    /* list-style: none; */
-    /* gap: 25px; */
-/* } */
-/*  */
-/* nav ul li a { */
-    /* color: #fff; */
-    /* text-decoration: none; */
-    /* font-weight: bold; */
-    /* text-transform: uppercase; */
-    /* font-size: 0.85rem; */
-    /* letter-spacing: 1px; */
-    /* transition: color 0.3s; */
-/* } */
-/*  */
-/* nav ul li a:hover, nav ul li a.active { */
-    /* color: var(--primary-red); */
-/* } */
-/* section:nth-of-type(even) { */
-    /* background-color: #f1f1f1; */
-/* } */
-/* section h2 { */
-    /* font-size:2rem; */
-    /* color: var(--dark-bg); */
-    /* text-transform: uppercase; */
-    /* margin-bottom: 30px; */
-    /* border-left: 6px solid var(--primary-red); */
-    /* padding-left: 15px; */
-/* } */
-/* section p { */
-    /* font-size: 1.1rem; */
-    /* color: #444; */
-    /* max-width: 800px; */
-    /* margin-bottom: 20px; */
-/* } */
-/* --- 3. TOP SCORERS (LFC STYLE CARDS) --- */
-/* .top-scorers-container { */
-    /* display: grid; */
-    /* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
-    /* gap: 25px; */
-    /* padding: 40px 5%; */
-/* } */
-/*  */
-/* .player-card { */
-    /* background: #fff; */
-    /* border: 1px solid var(--border-color); */
-    /* border-radius: 4px; */
-    /* padding: 25px; */
-    /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
-/* } */
-
-/* .player-card:hover { */
-    /* transform: translateY(-5px); */
-    /* box-shadow: 0 10px 20px rgba(0,0,0,0.1); */
-/* } */
-/*  */
-/* .player-card-header { */
-    /* display: flex; */
-    /* justify-content: space-between; */
-    /* align-items: flex-start; */
-    /* margin-bottom: 10px; */
-/* } */
-
-/* .kit-number {
-    font-size: 4rem;
-    font-weight: 900;
-    color: #eee; /* Light gray background number */
-    /* line-height: 0.8; */
-/* } */ 
-
-/* .player-profile-img {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    border-radius: 50%;
-    background: var(--light-gray);
-} */
-
-/* .player-name {
-    font-size: 1.6rem;
-    text-transform: uppercase;
-    font-weight: 800;
-    margin: 10px 0 0 0;
-} */
-
-/* .player-position {
-    color: var(--primary-red);
-    font-weight: bold;
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-} */
-
-/* The Stat Lines (Key-Value Layout)
-.player-stats-list {
-    border-top: 1px solid var(--border-color);
-    padding-top: 15px;
-} */
-
-/* .stat-line {
-    display: flex;
-    justify-content: space-between; /* This pushes label left and value right */
-    /* padding: 10px 0; */
-    /* border-bottom: 1px solid #f9f9f9; */
-/* } */ 
-
-/* .stat-line .label { */
-    /* color: var(--text-muted); */
-    /* font-size: 0.9rem; */
-/* } */
-
-/* .stat-line .value { */
-    /* font-weight: bold; */
-    /* color: #000; */
-/* } */
-
-/* .profile-link { */
-    /* text-align: right; */
-    /* margin-top: 15px; */
-/* } */
-
-/* .profile-link a { */
-    /* text-decoration: none; */
-    /* color: var(--text-muted); */
-    /* font-size: 0.75rem; */
-    /* font-weight: bold; */
-/* } */
-
-/* --- 4. GALLERY GRID --- */
-/* .gallery-grid { */
-    /* display: grid; */
-    /* grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); */
-    /* gap: 15px; */
-    /* padding: 20px 5%; */
-/* } */
-
-/* .gallery-grid img { */
-    /* width: 100%; */
-    /* height: 200px; */
-    /* object-fit: cover; */
-    /* border-radius: 4px; */
-    /* transition: filter 0.3s ease; */
-/* } */
-
-/* .gallery-grid img:hover { */
-    /* filter: brightness(70%); */
-    /* cursor: pointer; */
-/* } */
-
-/* --- 5. BOOKING PAGE (MATCH CARDS) --- */
-/* .ticket-zone { */
-    /* padding: 40px 5%; */
-/* } */
-
-/* .match-card { */
-    /* background: #fff; */
-    /* padding: 20px; */
-    /* margin-bottom: 15px; */
-    /* border-left: 5px solid var(--primary-red); */
-    /* display: flex; */
-    /* justify-content: space-between; */
-    /* align-items: center; */
-    /* box-shadow: 0 2px 5px rgba(0,0,0,0.05); */
-/* } */
-
-/* .btn-ticket { */
-    /* background-color: var(--primary-red); */
-    /* color: white; */
-    /* border: none; */
-    /* padding: 12px 25px; */
-    /* font-weight: bold; */
-    /* text-transform: uppercase; */
-    /* cursor: pointer; */
-    /* border-radius: 2px; */
-    /* transition: background 0.3s; */
-/* } */
-
-/* .btn-ticket:hover { */
-    /* background-color: #a00d25; */
-/* } */
-
-/* --- 6. FOOTER --- */
-/* footer { */
-    /* background: #000; */
-    /* color: #fff; */
-    /* text-align: center; */
-    /* padding: 40px 0; */
-    /* margin-top: 50px; */
-/* } */ 
+/* Body */
 body {
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* Header & Nav */
+header {
+  background: #c8102e; /* Liverpool red */
+  color: #fff;
+  padding: 15px 30px;
+}
+
+header h1, .logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover,
+.nav-link-active {
+  color: #ffcc00; /* gold highlight */
+}
+
+/* Hero Banner */
+#hero-banner {
+  background: url('stadium-banner.jpg') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+#hero-banner h1 {
+  font-size: 3rem;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 20px;
+}
+
+#hero-banner p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* Sections */
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #c8102e;
+  border-bottom: 3px solid #ffcc00;
+  display: inline-block;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* Player Cards */
+.top-scorers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.player-card {
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  flex: 1 1 300px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.player-card:hover {
+  transform: translateY(-5px);
+}
+
+.kit-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #c8102e;
+  color: #fff;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 50%;
+}
+
+.player-profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #c8102e;
+  margin: 20px auto;
+}
+
+/* Booking Page Styles */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.ticket-zone h2, .info-section h2 {
+  color: #c8102e;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 15px;
+}
+
+.ticket-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.match-card {
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+  flex: 1 1 250px;
+  padding: 20px;
+  text-align: center;
+}
+
+.match-card h4 {
+  margin-bottom: 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.btn-ticket {
+  background: #c8102e;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-ticket:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+/* Info Sections */
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.info-section {
+  flex: 1 1 300px;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+  background: #0d1b2a;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+/* Sticky Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* keeps it above other content */
+}
+
+/* Optional: add a subtle shadow when scrolling */
+header {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+/* Active nav link style */
+.nav-link-active {
+  color: #ffcc00;
+  font-weight: bold;
+  border-bottom: 2px solid #ffcc00;
+}
+h1, h2, h3 {
+  margin-top: 0;       /* removes extra space above */
+  margin-bottom: 10px; /* keeps a small neat gap below */
+}
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Alternate section backgrounds */
+section:nth-of-type(odd) {
+  background: #f9f9f9; /* light gray */
+}
+
+section:nth-of-type(even) {
+  background: #fff; /* white */
+}
+
+/* Add rounded corners and shadow for separation */
+section {
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+}
+section {
+  margin-bottom: 40px; /* gap between sections */
+}
+/* Shop Section */
+.shop-zone {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.shop-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product-card {
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  flex: 1 1 250px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-weight: bold;
+  color: #c8102e;
+  margin-bottom: 15px;
+}
+
+.btn-cart {
+  background: #c8102e;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-cart:hover {
+  background: #ffcc00;
+  color: #000;
+}
+/* General section styling */
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: 40px auto;
+  border-radius: 8px;
+}
+
+/* Alternate background colors */
+section:nth-of-type(odd) {
+  background-color: #f9f9f9; /* light gray */
+}
+
+section:nth-of-type(even) {
+  background-color: #fff; /* clean white */
+}
+
+/* Optional: add a subtle gradient for hero/banner */
+#hero-banner {
+  background: linear-gradient(rgba(200,16,46,0.9), rgba(200,16,46,0.7)),
+              url('stadium-banner.jpg') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+#gallery {
+  background-color: #0d1b2a; /* dark navy */
+  color: #fff;
+}
+
+#top-scorers {
+  background-color: #fff7e6; /* soft gold tint */
+}
+#club-community { background-color: #fff; }
+#trophies { background-color: #f9f9f9; }
+#journey { background-color: #fff7e6; }
+#gallery { background-color: #0d1b2a; color: #fff; }
+#top-scorers { background-color: #fff; }
+#shop-zone { background-color: #f9f9f9; }
+/* Section styling */
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: 40px auto;
+  border-radius: 8px;
+  position: relative;
+}
+
+/* Divider line after each section */
+section::after {
+  content: "";
+  display: block;
+  width: 80%;
+  height: 3px;
+  background: linear-gradient(to right, #c8102e, #ffcc00);
+  margin: 40px auto 0;
+  border-radius: 2px;
+}
+section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  color: #c8102e;
+  margin-bottom: 20px;
+  border-bottom: 4px solid #ffcc00;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #ffffff, #e6e6e6); /* subtle cool gradient */
+  color: #222;
+  line-height: 1.6;
+}
+#hero-banner {
+  background: linear-gradient(rgba(200,16,46,0.9), rgba(200,16,46,0.7)),
+              url('stadium-banner.jpg') center/cover no-repeat;
+  color: #fff;
+}
+
+#club-community { background-color: #fff; }
+#trophies { background-color: #f9f9f9; }
+#journey { background-color: #fff7e6; }
+#fan-testimonials { background-color: #ffffff; }
+#latest-news { background-color: #f9f9f9; }
+#upcoming-events { background-color: #fff7e6; }
+#gallery { background-color: #0d1b2a; color: #fff; }
+#top-scorers { background-color: #ffffff; }
+#shop-zone { background-color: #f9f9f9; }
+
+section::after {
+  content: "";
+  display: block;
+  width: 80%;
+  height: 3px;
+  background: linear-gradient(to right, #c8102e, #ffcc00);
+  margin: 40px auto 0;
+  border-radius: 2px;
+}
+p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333; /* richer than pure black */
+  max-width: 800px; /* keeps text from stretching too wide */
+  margin: 0 auto 20px; /* centers and adds breathing room */
+}
+p {
+  background: #fdfdfd; /* soft off-white */
+  padding: 15px 20px;
+  border-left: 4px solid #c8102e; /* Liverpool red accent */
+  border-radius: 6px;
+}
+section:nth-of-type(odd) { background-color: #f9f9f9; }
+section:nth-of-type(even) { background-color: #fff7e6; }
+p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333; /* richer than pure black */
+  max-width: 800px;
+  margin: 0 auto 20px;
+  padding: 12px 18px;
+  background: #fdfdfd; /* soft off-white block */
+  border-left: 4px solid #c8102e; /* Liverpool red accent */
+  border-radius: 6px;
+}
+#fan-testimonials p {
+  font-style: italic;
+  background: #fff7e6; /* soft gold tint */
+  border-left: 4px solid #ffcc00; /* gold accent */
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  color: #444;
+}
+
+#fan-testimonials p::before {
+  content: "“";
+  font-size: 2rem;
+  color: #c8102e;
+  margin-right: 5px;
+}
+
+#fan-testimonials p::after {
+  content: "”";
+  font-size: 2rem;
+  color: #c8102e;
+  margin-left: 5px;
+}
+.info-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+.btn:hover {
+  background: #ffcc00;
+  color: #000;
+  transform: scale(1.05);
+}
+section h2 {
+  border-bottom: 4px solid #c8102e;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.timeline-item img {
+  width: 150px;
+  border-radius: 8px;
+  margin-right: 20px;
+}
+.timeline-item p {
+  max-width: 600px;
+}
+/* General page styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #ffffff, #f4f4f4);
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+/* Header */
+header {
+  background: #c8102e; /* Liverpool red */
+  color: #fff;
+  text-align: center;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* Sections */
+section {
+  max-width: 800px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+}
+
+section h2 {
+  color: #c8102e;
+  border-bottom: 3px solid #ffcc00;
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+/* Forms */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #c8102e;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Buttons */
+button {
+  margin-top: 20px;
+  padding: 12px;
+  background: #c8102e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #ffcc00;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  section {
+    margin: 20px;
+    padding: 20px;
+  }
 }
