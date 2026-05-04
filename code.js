@@ -114,7 +114,11 @@ if (contactForm) {
 }
 // Floating cart functionality
 const cartItemsList = document.getElementById('cart-items');
+const cartCount = document.getElementById('cart-count');
 const ticketButtons = document.querySelectorAll('.btn-ticket');
+const clearBtn = document.getElementById('clear-cart');
+
+let count = 0;
 
 ticketButtons.forEach(button => {
   button.addEventListener('click', () => {
@@ -122,6 +126,18 @@ ticketButtons.forEach(button => {
     const li = document.createElement('li');
     li.textContent = matchName;
     cartItemsList.appendChild(li);
+
+    count++;
+    cartCount.textContent = count;
     alert(matchName + " added to cart!");
   });
 });
+
+if (clearBtn) {
+  clearBtn.addEventListener('click', () => {
+    cartItemsList.innerHTML = "";
+    count = 0;
+    cartCount.textContent = count;
+    alert("Cart cleared!");
+  });
+}
