@@ -112,3 +112,16 @@ if (contactForm) {
     this.reset();
   });
 }
+// Floating cart functionality
+const cartItemsList = document.getElementById('cart-items');
+const ticketButtons = document.querySelectorAll('.btn-ticket');
+
+ticketButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const matchName = button.previousElementSibling.textContent; // gets the match title
+    const li = document.createElement('li');
+    li.textContent = matchName;
+    cartItemsList.appendChild(li);
+    alert(matchName + " added to cart!");
+  });
+});
