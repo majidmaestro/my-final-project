@@ -25,11 +25,8 @@ html {
 }
 
 
-/* styling header and navigation making them shrink when one scrolls */
-
-/* =========================
-   HEADER LAYOUT
-========================= */
+/* styling header and navigation /
+/* header and nav layout */
 
 header {
   background: #c8102e;
@@ -524,9 +521,7 @@ footer {
   }
 
 }
-/* =========================
-   FINAL HEADER LAYOUT
-========================= */
+/* the header layout */
 
 header {
   background: #c8102e;

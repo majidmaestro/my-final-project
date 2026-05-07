@@ -23,7 +23,7 @@ buttons.forEach((button) => {
 
     localStorage.setItem("cart", JSON.stringify(cart));
 
-    updateCartCount(); // 🔥 THIS updates nav number instantly
+    updateCartCount(); 
 
     alert(name + " added to cart!");
   });
@@ -101,9 +101,7 @@ if (joinForm) {
     const joinMessage =
       document.getElementById("joinMessage");
 
-    /* =========================
-       VALIDATION
-    ========================= */
+    // form vvalidation
 
     if (name === "" || email === "") {
 
@@ -128,9 +126,7 @@ if (joinForm) {
       return;
     }
 
-    /* =========================
-       SAVE MEMBER
-    ========================= */
+    // saving members
 
     const member = {
       name,
@@ -149,9 +145,7 @@ if (joinForm) {
       JSON.stringify(members)
     );
 
-    /* =========================
-       SUCCESS MESSAGE
-    ========================= */
+    // success message
     // DOM manipulation 
     joinMessage.textContent =
       `Welcome to FC Maestro Fans Club, ${name}!`;
@@ -160,23 +154,17 @@ if (joinForm) {
     joinMessage.style.fontWeight = "bold";
     joinMessage.style.marginTop = "10px";
 
-    /* =========================
-       RESET FORM
-    ========================= */
+    // resetting the form
 
     joinForm.reset();
 
-    /* =========================
-       DISPLAY MEMBERS
-    ========================= */
+    // displaying members
 
     displayMembers();
 
     updateMemberCount();
 
-    /* =========================
-       REMOVE MESSAGE AFTER 3s
-    ========================= */
+  // removing after 3s
 
     setTimeout(() => {
 
@@ -189,9 +177,7 @@ if (joinForm) {
 }
 
 
-/* =========================================
-   DISPLAY MEMBERS
-========================================= */
+// display members
 
 function displayMembers() {
 
@@ -244,9 +230,7 @@ function displayMembers() {
 
   });
 
-  /* =========================
-     REMOVE MEMBER BUTTONS
-  ========================= */
+  // to remove ones information with a button
 
   const removeButtons =
     document.querySelectorAll(".remove-member");
@@ -280,9 +264,7 @@ function displayMembers() {
 }
 
 
-/* =========================================
-   MEMBER COUNT
-========================================= */
+// members account
 
 function updateMemberCount() {
 
@@ -302,9 +284,7 @@ function updateMemberCount() {
 }
 
 
-/* =========================================
-   FEEDBACK FORM
-========================================= */
+// feedback form
 
 const feedbackForm =
   document.getElementById("feedbackForm");
@@ -324,9 +304,7 @@ if (feedbackForm) {
     const feedbackMessage =
       document.getElementById("feedbackMessage");
 
-    /* =========================
-       VALIDATION
-    ========================= */
+    // form validation
 
     if (issue === "" && feedback === "") {
 
@@ -340,9 +318,8 @@ if (feedbackForm) {
       return;
     }
 
-    /* =========================
-       SAVE FEEDBACK
-    ========================= */
+    // local storage
+    // saving ones login details
 
     const feedbackData = {
       issue,
@@ -360,9 +337,7 @@ if (feedbackForm) {
       JSON.stringify(feedbacks)
     );
 
-    /* =========================
-       SUCCESS MESSAGE
-    ========================= */
+    // message after one click the button
 
     feedbackMessage.textContent =
       "Thank you for your feedback!";
@@ -373,16 +348,12 @@ if (feedbackForm) {
 
     feedbackMessage.style.marginTop = "10px";
 
-    /* =========================
-       RESET FORM
-    ========================= */
+    // resetting the form after one inputs his details
 
     feedbackForm.reset();
 
-    /* =========================
-       REMOVE MESSAGE AFTER 3s
-    ========================= */
 
+// removing message after 3s
     setTimeout(() => {
 
       feedbackMessage.textContent = "";
@@ -394,9 +365,7 @@ if (feedbackForm) {
 }
 
 
-/* =========================================
-   BUTTON HOVER EFFECTS
-========================================= */
+// button hover effect
 
 const hoverButtons =
   document.querySelectorAll("button");
@@ -421,11 +390,7 @@ hoverButtons.forEach((button) => {
 
 });
 
-
-/* =========================================
-   RUN FUNCTIONS WHEN PAGE LOADS
-========================================= */
-
+// this function will run after page loads
 displayMembers();
 
 updateMemberCount();
@@ -447,23 +412,5 @@ if (btn && vipSection) {
     }
   });
 }
-/* =========================
-   SHRINK HEADER ON SCROLL
-========================= */
 
-const header = document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-
-  if (window.scrollY > 50) {
-
-    header.classList.add("shrink");
-
-  } else {
-
-    header.classList.remove("shrink");
-
-  }
-
-});
 
