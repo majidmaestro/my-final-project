@@ -76,23 +76,6 @@ ticketButtons.forEach((button) => {
   });
 });
 
-// showing hidden section when one presses the view package button
-// const btn = document.getElementById("viewPackagesBtn");
-
-// const vipSection = document.getElementById("vipPackages");
-// if (btn && vipSection) {
-//   btn.addEventListener("click", () => {
-//     if (vipSection.style.display === "none") {
-//       vipSection.style.display = "block";
-
-//       btn.textContent = "Hide Packages";
-//     } else {
-//       vipSection.style.display = "none";
-
-//       btn.textContent = "View Packages";
-//     }
-//   });
-// }
 // 3.join.html
 /* JOIN FANS CLUB FORM */
 
@@ -464,4 +447,23 @@ if (btn && vipSection) {
     }
   });
 }
+/* =========================
+   SHRINK HEADER ON SCROLL
+========================= */
+
+const header = document.querySelector("header");
+
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY > 50) {
+
+    header.classList.add("shrink");
+
+  } else {
+
+    header.classList.remove("shrink");
+
+  }
+
+});
 
