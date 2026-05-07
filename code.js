@@ -447,3 +447,21 @@ displayMembers();
 
 updateMemberCount();
 
+// showing hidden section when one presses the view package button
+const btn = document.getElementById("viewPackagesBtn");
+
+const vipSection = document.getElementById("vipPackages");
+if (btn && vipSection) {
+  btn.addEventListener("click", () => {
+    if (vipSection.style.display === "none") {
+      vipSection.style.display = "block";
+
+      btn.textContent = "Hide Packages";
+    } else {
+      vipSection.style.display = "none";
+
+      btn.textContent = "View Packages";
+    }
+  });
+}
+
