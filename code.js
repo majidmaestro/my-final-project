@@ -77,138 +77,245 @@ ticketButtons.forEach((button) => {
 });
 
 // showing hidden section when one presses the view package button
-const btn = document.getElementById("viewPackagesBtn");
-const vipSection = document.getElementById("vipPackages");
+// const btn = document.getElementById("viewPackagesBtn");
 
-btn.addEventListener("click", () => {
-  // toggle visibility
-  if (vipSection.style.display === "none") {
-    vipSection.style.display = "block";
-    btn.textContent = "Hide Packages";
-  } else {
-    vipSection.style.display = "none";
-    btn.textContent = "View Packages";
-  }
-});
-// 3.join.html 
-// making the page interactive
-/* =========================================
-   JOIN FANS CLUB FORM
-========================================= */
+// const vipSection = document.getElementById("vipPackages");
+// if (btn && vipSection) {
+//   btn.addEventListener("click", () => {
+//     if (vipSection.style.display === "none") {
+//       vipSection.style.display = "block";
+
+//       btn.textContent = "Hide Packages";
+//     } else {
+//       vipSection.style.display = "none";
+
+//       btn.textContent = "View Packages";
+//     }
+//   });
+// }
+// 3.join.html
+/* JOIN FANS CLUB FORM */
 
 const joinForm = document.getElementById("joinForm");
 
 if (joinForm) {
 
   joinForm.addEventListener("submit", (e) => {
+
     e.preventDefault();
 
     // Get input values
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const player = document.getElementById("player").value.trim();
+    const name =
+      document.getElementById("name").value.trim();
 
-    // Validation
+    const email =
+      document.getElementById("email").value.trim();
+
+    const player =
+      document.getElementById("player").value.trim();
+
+    // Message area
+    const joinMessage =
+      document.getElementById("joinMessage");
+
+    /* =========================
+       VALIDATION
+    ========================= */
+
     if (name === "" || email === "") {
-      alert("Please fill in all required fields.");
+
+      joinMessage.textContent =
+        "Please fill in all required fields.";
+
+      joinMessage.style.color = "red";
+      joinMessage.style.fontWeight = "bold";
+
       return;
     }
 
     // Email validation
     if (!email.includes("@")) {
-      alert("Please enter a valid email address.");
+
+      joinMessage.textContent =
+        "Please enter a valid email address.";
+
+      joinMessage.style.color = "red";
+      joinMessage.style.fontWeight = "bold";
+
       return;
     }
 
-    // Create user object
+    /* =========================
+       SAVE MEMBER
+    ========================= */
+
     const member = {
       name,
       email,
       favoritePlayer: player
     };
 
-    // Save to localStorage
-    let members = JSON.parse(localStorage.getItem("members")) || [];
+    let members =
+      JSON.parse(localStorage.getItem("members"))
+      || [];
 
     members.push(member);
 
-    localStorage.setItem("members", JSON.stringify(members));
+    localStorage.setItem(
+      "members",
+      JSON.stringify(members)
+    );
 
-    // Success message
-    alert(`Welcome to FC Maestro Fans Club, ${name}!`);
+    /* =========================
+       SUCCESS MESSAGE
+    ========================= */
 
-    // Reset form
+    joinMessage.textContent =
+      `Welcome to FC Maestro Fans Club, ${name}!`;
+
+    joinMessage.style.color = "green";
+    joinMessage.style.fontWeight = "bold";
+    joinMessage.style.marginTop = "10px";
+
+    /* =========================
+       RESET FORM
+    ========================= */
+
     joinForm.reset();
 
-    // Display members instantly
+    /* =========================
+       DISPLAY MEMBERS
+    ========================= */
+
     displayMembers();
+
+    updateMemberCount();
+
+    /* =========================
+       REMOVE MESSAGE AFTER 3s
+    ========================= */
+
+    setTimeout(() => {
+
+      joinMessage.textContent = "";
+
+    }, 3000);
+
   });
 
 }
 
 
 /* =========================================
-   DISPLAY MEMBERS ON PAGE
+   DISPLAY MEMBERS
 ========================================= */
 
 function displayMembers() {
 
-  // Create section only if it doesn't exist
-  let memberSection = document.getElementById("memberList");
+  let memberSection =
+    document.getElementById("memberList");
 
+  // Create section if it doesn't exist
   if (!memberSection) {
 
-    memberSection = document.createElement("div");
+    memberSection =
+      document.createElement("div");
+
     memberSection.id = "memberList";
 
     document.body.appendChild(memberSection);
   }
 
   // Get members
-  let members = JSON.parse(localStorage.getItem("members")) || [];
+  let members =
+    JSON.parse(localStorage.getItem("members"))
+    || [];
 
-  // Clear old content
-  memberSection.innerHTML = "<h2>Fans Club Members</h2>";
+  // Clear previous content
+  memberSection.innerHTML =
+    "<h2>Fans Club Members</h2>";
 
   // Display each member
   members.forEach((member, index) => {
 
-    const card = document.createElement("div");
+    const card =
+      document.createElement("div");
 
     card.innerHTML = `
       <p><strong>Name:</strong> ${member.name}</p>
+
       <p><strong>Email:</strong> ${member.email}</p>
-      <p><strong>Favorite Player:</strong> ${member.favoritePlayer}</p>
-      <button class="remove-member" data-index="${index}">
+
+      <p><strong>Favorite Player:</strong>
+      ${member.favoritePlayer}</p>
+
+      <button class="remove-member"
+      data-index="${index}">
         Remove
       </button>
+
       <hr>
     `;
 
     memberSection.appendChild(card);
+
   });
 
-  // Remove member buttons
-  const removeButtons = document.querySelectorAll(".remove-member");
+  /* =========================
+     REMOVE MEMBER BUTTONS
+  ========================= */
+
+  const removeButtons =
+    document.querySelectorAll(".remove-member");
 
   removeButtons.forEach((button) => {
 
     button.addEventListener("click", () => {
 
-      let members = JSON.parse(localStorage.getItem("members")) || [];
+      let members =
+        JSON.parse(localStorage.getItem("members"))
+        || [];
 
-      const index = button.dataset.index;
+      const index =
+        button.dataset.index;
 
       members.splice(index, 1);
 
-      localStorage.setItem("members", JSON.stringify(members));
+      localStorage.setItem(
+        "members",
+        JSON.stringify(members)
+      );
 
       displayMembers();
 
-      alert("Member removed successfully.");
+      updateMemberCount();
+
     });
 
   });
+
+}
+
+
+/* =========================================
+   MEMBER COUNT
+========================================= */
+
+function updateMemberCount() {
+
+  let members =
+    JSON.parse(localStorage.getItem("members"))
+    || [];
+
+  const count =
+    document.getElementById("memberCount");
+
+  if (count) {
+
+    count.textContent =
+      members.length;
+  }
+
 }
 
 
@@ -216,44 +323,127 @@ function displayMembers() {
    FEEDBACK FORM
 ========================================= */
 
-const feedbackForm = document.getElementById("feedbackForm");
+const feedbackForm =
+  document.getElementById("feedbackForm");
 
 if (feedbackForm) {
 
   feedbackForm.addEventListener("submit", (e) => {
+
     e.preventDefault();
 
-    const issue = document.getElementById("issue").value.trim();
-    const feedback = document.getElementById("feedback").value.trim();
+    const issue =
+      document.getElementById("issue").value.trim();
 
-    // Validation
+    const feedback =
+      document.getElementById("feedback").value.trim();
+
+    const feedbackMessage =
+      document.getElementById("feedbackMessage");
+
+    /* =========================
+       VALIDATION
+    ========================= */
+
     if (issue === "" && feedback === "") {
-      alert("Please enter an issue or feedback.");
+
+      feedbackMessage.textContent =
+        "Please enter an issue or feedback.";
+
+      feedbackMessage.style.color = "red";
+
+      feedbackMessage.style.fontWeight = "bold";
+
       return;
     }
 
-    // Save feedback
+    /* =========================
+       SAVE FEEDBACK
+    ========================= */
+
     const feedbackData = {
       issue,
       feedback
     };
 
-    let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+    let feedbacks =
+      JSON.parse(localStorage.getItem("feedbacks"))
+      || [];
 
     feedbacks.push(feedbackData);
 
-    localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+    localStorage.setItem(
+      "feedbacks",
+      JSON.stringify(feedbacks)
+    );
 
-    alert("Thank you for your feedback!");
+    /* =========================
+       SUCCESS MESSAGE
+    ========================= */
+
+    feedbackMessage.textContent =
+      "Thank you for your feedback!";
+
+    feedbackMessage.style.color = "blue";
+
+    feedbackMessage.style.fontWeight = "bold";
+
+    feedbackMessage.style.marginTop = "10px";
+
+    /* =========================
+       RESET FORM
+    ========================= */
 
     feedbackForm.reset();
+
+    /* =========================
+       REMOVE MESSAGE AFTER 3s
+    ========================= */
+
+    setTimeout(() => {
+
+      feedbackMessage.textContent = "";
+
+    }, 3000);
+
   });
 
 }
 
 
 /* =========================================
-   RUN WHEN PAGE LOADS
+   BUTTON HOVER EFFECTS
+========================================= */
+
+const hoverButtons =
+  document.querySelectorAll("button");
+
+hoverButtons.forEach((button) => {
+
+  button.addEventListener("mouseover", () => {
+
+    button.style.transform =
+      "scale(1.05)";
+
+    button.style.transition =
+      "0.3s";
+
+  });
+
+  button.addEventListener("mouseout", () => {
+
+    button.style.transform =
+      "scale(1)";
+  });
+
+});
+
+
+/* =========================================
+   RUN FUNCTIONS WHEN PAGE LOADS
 ========================================= */
 
 displayMembers();
+
+updateMemberCount();
+
