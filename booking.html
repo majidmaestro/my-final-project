@@ -1,102 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FC Maestro | Tickets & Booking</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header>
-        <img src="logo.jpg" alt="Fc Maestro Logo" class="logoimg" />
-        <h1>Fc Maestro</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html" class="nav-link active">Home</a></li>
-                <li><a href="booking.html" class="nav-link">Tickets & Booking</a></li>
-                <li><a href="join.html">Join Us</a></li>
-            </ul>
-        </nav>
-     </header>
+      <img src="logo.jpg" alt="Fc Maestro Logo" class="logoimg" />
+      <h1>Fc Maestro</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="booking.html" class="nav-link">Tickets & Booking</a></li>
+          <li><a href="join.html">Join Us</a></li>
+        </ul>
+      </nav>
+    </header>
 
     <main class="container">
-        <section class="ticket-zone">
-            <h2>Match Tickets</h2>
-            
-            <h3>Home Fixtures</h3>
-            <div class="ticket-row">
-                <div class="match-card">
-                    <h4>Maestro vs Roma</h4>
-                    <button class="btn-ticket">Get Ticket</button>
-                </div>
-                <div class="match-card">
-                    <h4>Maestro vs Roda</h4>
-                    <button class="btn-ticket">Get Ticket</button>
-                </div>
-                <div class="match-card">
-                    <h4>Maestro vs Sami</h4>
-                    <button class="btn-ticket">Get Ticket</button>
-                </div>
-            </div>
+      <section class="ticket-zone">
+        <h2>Match Tickets</h2>
 
-            <h3>Away Fixtures</h3>
-            <div class="ticket-row">
-                <div class="match-card">
-                    <h4>Sami vs Maestro</h4>
-                    <button class="btn-ticket">Get Ticket</button>
-                </div>
-                <div class="match-card">
-                    <h4>Roda vs Maestro</h4>
-                    <button class="btn-ticket">Get Ticket</button>
-                </div>
-                <div class="match-card">
-                    <h4>Roma vs Maestro</h4>
-                    <button class="btn-ticket">Get Ticket</button>
-                </div>
-            </div>
-        </section>
-
-        <div class="flex-row">
-            <section class="info-section">
-                <h2>Match Hospitality</h2>
-                <p>Enjoy the game in style with our premium VIP packages.</p>
-                <button class="btn-ticket">View Packages</button>
-            </section>
-
-            <section class="info-section">
-                <h2>Meeting & Events</h2>
-                <ul class="event-list">
-                    <li>Concerts 2026</li>
-                    <li>Business Conferences</li>
-                    <li>Upcoming Fan Events</li>
-                </ul>
-            </section>
+        <h3>Home Fixtures</h3>
+        <div class="ticket-row">
+          <div class="match-card">
+            <h4>Maestro vs Roma</h4>
+            <button class="get-ticket" data-match="FC Maestro vs Roma">
+              Get Ticket
+            </button>
+          </div>
+          <div class="match-card">
+            <h4>Maestro vs Roda</h4>
+            <button class="get-ticket" data-match="FC Maestro vs Roda">
+              Get Ticket
+            </button>
+          </div>
+          <div class="match-card">
+            <h4>Maestro vs Sami</h4>
+           <button class="get-ticket" data-match="FC Maestro vs Sami">
+              Get Ticket
+            </button>
+          </div>
         </div>
 
+        <h3>Away Fixtures</h3>
+        <div class="ticket-row">
+          <div class="match-card">
+            <h4>Sami vs Maestro</h4>
+           <button class="get-ticket" data-match="Sami vs FC Maestro">
+              Get Ticket
+            </button>
+          </div>
+          <div class="match-card">
+            <h4>Roda vs Maestro</h4>
+           <button class="get-ticket" data-match="Roda vs FC Maestro">
+              Get Ticket
+            </button>
+          </div>
+          <div class="match-card">
+            <h4>Roma vs Maestro</h4>
+            <button class="get-ticket" data-match="Roma vs FC Maestro">
+              Get Ticket
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- <div class="flex-row"> -->
+        <!-- <section class="info-section">
+          <h2>Match Hospitality</h2>
+          <p>Enjoy the game in style with our premium VIP packages.</p>
+          <button class="btn-ticket">View Packages</button>
+        </section> -->
         <section class="info-section">
-            <h2>Stadium Tours</h2>
-            <div class="tour-list">
-                <ul>
-                    <li>Full Stadium Tour</li>
-                    <li>Legends Q&A Session</li>
-                    <li>VIP Experience</li>
-                </ul>
-                <button class="btn-ticket">Book Now</button>
-            </div>
+  <h2>Match Hospitality</h2>
+  <p>Enjoy the game in style with our premium VIP packages.</p>
+  <button class="btn-ticket" id="viewPackagesBtn">View Packages</button>
+</section>
+
+<!-- Hidden VIP section -->
+<section id="vipPackages" style="display: none;">
+  <h3>VIP Packages</h3>
+  <ul>
+    <li>Gold Package - Ksh 5000</li>
+    <li>Platinum Package - Ksh 8000</li>
+    <li>Royal Box - Ksh 12000</li>
+  </ul>
+</section>
+
+        <section class="info-section">
+          <h2>Meeting & Events</h2>
+          <ul class="event-list">
+            <li>Concerts 2026</li>
+            <li>Business Conferences</li>
+            <li>Upcoming Fan Events</li>
+          </ul>
         </section>
+      </div>
+
+      <section class="info-section">
+        <h2>Stadium Tours</h2>
+        <div class="tour-list">
+          <ul>
+            <li>Full Stadium Tour</li>
+            <li>Legends Q&A Session</li>
+            <li>VIP Experience</li>
+          </ul>
+          <button class="btn-ticket">Book Now</button>
+        </div>
+      </section>
     </main>
 
     <footer>
-        <p>© COPYRIGHT 2026 THE MAESTRO FOOTBALL CLUB AND ATHLETIC GROUNDS LIMITED. ALL RIGHTS RESERVED. MATCH STATISTICS SUPPLIED BY OPTA SPORTS DATA LIMITED. REPRODUCED UNDER LICENCE FROM FOOTBALL DATACO LIMITED. ALL RIGHTS RESERVED.</p>
+      <p>
+        © COPYRIGHT 2026 THE MAESTRO FOOTBALL CLUB AND ATHLETIC GROUNDS LIMITED.
+        ALL RIGHTS RESERVED. MATCH STATISTICS SUPPLIED BY OPTA SPORTS DATA
+        LIMITED. REPRODUCED UNDER LICENCE FROM FOOTBALL DATACO LIMITED. ALL
+        RIGHTS RESERVED.
+      </p>
     </footer>
-    <!-- Floating Cart -->
-<div id="floating-cart">
-  <h3>Your Cart (<span id="cart-count">0</span>)</h3>
 
-  <ul id="cart-items"></ul>
-  <button id="clear-cart">Clear Cart</button>
-
-</div>
-<script src="code.js"></script>
-</body>
+    <script src="code.js"></script>
+  </body>
 </html>
