@@ -169,7 +169,7 @@ if (joinForm) {
     /* =========================
        SUCCESS MESSAGE
     ========================= */
-
+    // DOM manipulation 
     joinMessage.textContent =
       `Welcome to FC Maestro Fans Club, ${name}!`;
 

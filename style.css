@@ -609,7 +609,7 @@ button:hover {
   transform: scale(1.05);
 }
 
-/* Responsive */
+/* Responsive Design */
 @media (max-width: 600px) {
   section {
     margin: 20px;
